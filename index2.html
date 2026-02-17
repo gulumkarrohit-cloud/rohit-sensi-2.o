@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>VIP FF SENSI 200 - ROHIT YT</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Poppins:wght@300;500;700&display=swap');
+
+        :root {
+            --primary: #ff3c00;
+            --bg: #050505;
+            --card: #121212;
+            --accent: #00ff88;
+            --yt: #ff0000;
+            --text: #ffffff;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        .watermark {
+            position: fixed;
+            font-size: 12vw;
+            color: rgba(255, 255, 255, 0.03);
+            transform: rotate(-45deg);
+            z-index: -1;
+            white-space: nowrap;
+            font-weight: 800;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 350px;
+            background: var(--card);
+            padding: 25px;
+            border-radius: 24px;
+            border: 2px solid #222;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.8);
+            text-align: center;
+            position: relative;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        h2 { font-family: 'Orbitron', sans-serif; color: var(--primary); font-size: 20px; margin-bottom: 20px; }
+
+        input {
+            width: 100%; padding: 15px; margin-bottom: 15px; border-radius: 12px; border: 1px solid #333;
+            background: #1a1a1a; color: white; text-align: center; font-size: 18px; box-sizing: border-box; outline: none;
+        }
+
+        button {
+            width: 100%; padding: 15px; border-radius: 12px; border: none;
+            background: linear-gradient(135deg, #ff3c00, #ff1e56);
+            color: white; font-weight: 700; font-size: 15px; cursor: pointer; text-transform: uppercase; transition: 0.3s;
+        }
+
+        .yt-btn {
+            background: var(--yt) !important;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .ram-btn { background: #1e1e1e; margin-bottom: 12px; border: 1px solid #333; }
+        .sensi-row { display: flex; justify-content: space-between; padding: 12px 5px; border-bottom: 1px solid #222; }
+        .sensi-val { color: var(--primary); font-weight: bold; font-family: 'Orbitron'; font-size: 18px; }
+        .dpi-box { background: rgba(0, 255, 136, 0.1); color: var(--accent); padding: 10px; border-radius: 10px; margin-top: 20px; font-weight: bold; border: 1px dashed var(--accent); }
+        
+        .hidden { display: none !important; }
+        .disabled { opacity: 0.5; pointer-events: none; filter: grayscale(1); }
+
+        #hint { transition: 0.3s; }
+    </style>
+</head>
+<body oncontextmenu="return false;">
+
+    <div class="watermark">ROHIT YT</div>
+
+    <div id="lock-screen" class="container">
+        <div style="font-size: 50px; margin-bottom: 10px;">🛡️</div>
+        <h2>VIP LOGIN</h2>
+        <input type="password" id="pass-input" placeholder="ENTER CODE">
+        <button onclick="unlock()">UNLOCK ⚡</button>
+        <p id="err" style="color: #ff4d4d; font-size: 12px; display: none; margin-top:15px;">❌ WRONG CODE!</p>
+    </div>
+
+    <div id="yt-screen" class="container hidden">
+        <div style="font-size: 50px; margin-bottom: 10px;">🔴</div>
+        <h2>VERIFICATION</h2>
+        <p style="font-size: 13px; color: #bbb; margin-bottom: 20px;">Subscribe to Unlock VIP Sensi</p>
+        
+        <button class="yt-btn" onclick="openYT()">
+            <svg width="24" height="24" fill="white" viewBox="0 0 24 24"><path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 4-8 4z"/></svg>
+            SUBSCRIBE NOW
+        </button>
+
+        <button id="continue-btn" class="disabled" onclick="goNext()">CONTINUE ➔</button>
+        <p id="hint" style="font-size: 11px; color: #666; margin-top: 10px;">Click Subscribe button first</p>
+    </div>
+
+    <div id="selection-screen" class="container hidden">
+        <div style="font-size: 40px; margin-bottom: 10px;">📱</div>
+        <h2>SELECT RAM</h2>
+        <button class="ram-btn" onclick="showSensi('low')">⚙️ 2GB - 4GB RAM</button>
+        <button class="ram-btn" onclick="showSensi('high')">🚀 6GB - 12GB+ RAM</button>
+    </div>
+
+    <div id="sensi-screen" class="container hidden">
+        <div style="font-size: 40px; margin-bottom: 10px;">🎯</div>
+        <h2 id="device-title">BEST SENSI</h2>
+        <div id="sensi-data"></div>
+        <div id="dpi-val" class="dpi-box"></div>
+        <button style="margin-top: 20px; background: #222;" onclick="location.reload()">🔄 LOGOUT</button>
+    </div>
+
+    <script>
+        const YT_LINK = "https://youtube.com/@rohityt888gaming?si=-N4qGHi-GQBWbGmR";
+
+        function unlock() {
+            var p = document.getElementById('pass-input').value;
+            if(p === "7066") {
+                document.getElementById('lock-screen').classList.add('hidden');
+                document.getElementById('yt-screen').classList.remove('hidden');
+            } else {
+                document.getElementById('err').style.display = 'block';
+            }
+        }
+
+        function openYT() {
+            window.open(YT_LINK, '_blank');
+            // User button enable after 3 seconds
+            setTimeout(() => {
+                document.getElementById('continue-btn').classList.remove('disabled');
+                document.getElementById('hint').innerText = "✅ Verification Successful!";
+                document.getElementById('hint').style.color = "#00ff88";
+            }, 3000);
+        }
+
+        function goNext() {
+            document.getElementById('yt-screen').classList.add('hidden');
+            document.getElementById('selection-screen').classList.remove('hidden');
+        }
+
+        function showSensi(ram) {
+            document.getElementById('selection-screen').classList.add('hidden');
+            document.getElementById('sensi-screen').classList.remove('hidden');
+            let data = ""; let dpi = "";
+            
+            // LATEST 200 LIMIT SETTINGS
+            if(ram === 'low') {
+                document.getElementById('device-title').innerText = "LOW-END VIP";
+                data = renderRow("General", 198) + renderRow("Red Dot", 195) + renderRow("2X Scope", 200) + renderRow("4X Scope", 200) + renderRow("Sniper", 85) + renderRow("Free Look", 190);
+                dpi = "💡 DPI: 410";
+            } else {
+                document.getElementById('device-title').innerText = "HIGH-END VIP";
+                data = renderRow("General", 188) + renderRow("Red Dot", 180) + renderRow("2X Scope", 190) + renderRow("4X Scope", 185) + renderRow("Sniper", 70) + renderRow("Free Look", 160);
+                dpi = "💡 DPI: 520";
+            }
+            document.getElementById('sensi-data').innerHTML = data;
+            document.getElementById('dpi-val').innerText = dpi;
+        }
+
+        function renderRow(label, val) {
+            return `<div class="sensi-row"><span>${label}</span><span class="sensi-val">${val}</span></div>`;
+        }
+    </script>
+</body>
+</html>
